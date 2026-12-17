@@ -127,17 +127,9 @@ open class HomeChildItemAdapter(
             updateCachedPosterSize()
         }
 
-        private fun updateCachedPosterSize() {
+    private fun updateCachedPosterSize() {
         setWidth = maxPosterSize
         setHeight = minPosterSize
-    } else {
-            maxPosterSize
-        }
-        setHeight = if (!isHorizontal) {
-            maxPosterSize
-        } else {
-            minPosterSize
-        }
     }
 
     init {
@@ -167,7 +159,7 @@ open class HomeChildItemAdapter(
         var minPosterSize: Int = 0
         var maxPosterSize: Int = 0
 
-                fun updatePosterSize(context: Context, value: Int? = null) {
+        fun updatePosterSize(context: Context, value: Int? = null) {
             val scale = value ?: PreferenceManager.getDefaultSharedPreferences(context)
                 ?.getInt(context.getString(R.string.poster_size_key), 0) ?: 0
             // Scale by +10% per step
@@ -175,7 +167,6 @@ open class HomeChildItemAdapter(
             minPosterSize = (120.toPx.toFloat() * mul).toInt()
             maxPosterSize = (214.toPx.toFloat() * mul).toInt()
         }
-}
 
         fun updateLayoutParms(layout: FrameLayout, width: Int, height: Int) {
             val params = layout.layoutParams
