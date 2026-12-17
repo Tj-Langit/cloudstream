@@ -767,14 +767,14 @@ class HomeParentItemAdapterPreview(
                     (binding as? FragmentHomeHeadTvBinding)?.apply {
                         homePreviewInfoBtt.isVisible = true
                     }
-                    // Explicitly bind the current item to ensure instant loading
+                                        // Explicitly bind the current item to ensure instant loading
                     val currentPos = previewViewpager.currentItem
                     val item = preview.value.second.getOrNull(currentPos)
                     if (item != null) {
                         onSelect(item, currentPos, preview.value.second.size)
-                        )
                     }
                 }
+
 
                 is Resource.Loading -> {
                     previewViewpager.isGone = true
