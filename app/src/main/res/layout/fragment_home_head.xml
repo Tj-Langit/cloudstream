@@ -16,7 +16,7 @@
     <FrameLayout
         android:id="@+id/home_preview_viewpager_text"
         android:layout_width="match_parent"
-        android:layout_height="470dp">
+        android:layout_height="560dp">
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/home_preview_viewpager"
@@ -219,7 +219,7 @@
                 android:gravity="center"
                 android:minHeight="6dp"
                 android:orientation="horizontal"
-                android:visibility="gone" />
+                android:visibility="invisible" />
 
         </LinearLayout>
 
