@@ -771,7 +771,8 @@ class HomeParentItemAdapterPreview(
                     val currentPos = previewViewpager.currentItem
                     val item = preview.value.second.getOrNull(currentPos)
                     if (item != null) {
-                        onSelect(item, currentPos)
+                        onSelect(item, currentPos, preview.value.second.size)
+                        )
                     }
                 }
 
