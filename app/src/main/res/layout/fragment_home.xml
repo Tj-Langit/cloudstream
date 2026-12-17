@@ -4,14 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/home_root"
     android:layout_width="match_parent"
-
     android:layout_height="match_parent"
+    android:background="@color/primaryBlackBackground"
     tools:context=".ui.home.HomeFragment">
 
     <FrameLayout
         android:id="@+id/home_loading"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/primaryBlackBackground"
         android:visibility="gone"
         tools:visibility="visible">
 
@@ -19,6 +20,7 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_gravity="center"
+            android:indeterminateTint="@color/white"
             android:visibility="gone"
             tools:visibility="gone" />
 
@@ -29,28 +31,38 @@
             android:layout_gravity="center"
             android:orientation="vertical"
             app:shimmer_auto_start="true"
-            app:shimmer_base_alpha="0.2"
+            app:shimmer_base_alpha="0.14"
             app:shimmer_duration="@integer/loading_time"
-            app:shimmer_highlight_alpha="0.3">
+            app:shimmer_highlight_alpha="0.24">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <View
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="500dp"
-                    android:alpha="0.25"
-                    android:background="@color/grayShimmer" />
+                    android:layout_height="540dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.14"
+                        android:background="@color/grayShimmer" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/appletv_hero_gradient_bottom" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/result_padding"
-                    android:layout_marginTop="@dimen/result_padding"
-
-                    android:layout_marginEnd="@dimen/result_padding"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     android:orientation="vertical">
 
                     <include layout="@layout/loading_list" />
@@ -92,10 +104,10 @@
                 android:background="@drawable/player_button_tv_attr_no_bg"
                 android:contentDescription="@string/reload_provider"
                 android:focusable="true"
+                android:nextFocusDown="@id/home_preview_info_btt"
                 android:nextFocusLeft="@id/home_change_api"
                 android:nextFocusRight="@id/home_preview_search_button"
                 android:nextFocusUp="@id/home_preview_reload_provider"
-                android:nextFocusDown="@id/home_preview_info_btt"
                 android:padding="10dp"
                 android:src="@drawable/ic_refresh"
                 android:tag="@string/tv_no_focus_tag"
@@ -109,9 +121,9 @@
                 android:layout_gravity="end"
                 android:background="@drawable/player_button_tv_attr_no_bg"
                 android:contentDescription="@string/search"
+                android:nextFocusDown="@id/home_preview_info_btt"
                 android:nextFocusLeft="@id/home_change_api"
                 android:nextFocusRight="@id/home_switch_account"
-                android:nextFocusDown="@id/home_preview_info_btt"
                 android:padding="10dp"
                 android:src="@drawable/search_icon"
                 android:tag="@string/tv_no_focus_tag"
@@ -120,7 +132,6 @@
 
             <ImageView
                 android:id="@+id/home_switch_account"
-
                 android:layout_width="50dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
@@ -137,79 +148,130 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
+        android:paddingHorizontal="24dp"
         android:visibility="gone"
         tools:visibility="gone">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connectionerror"
             style="@style/WhiteButton"
-
             android:layout_width="wrap_content"
-
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_marginVertical="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="220dp"
+            android:minHeight="46dp"
+            android:paddingHorizontal="24dp"
             android:text="@string/reload_error"
-            app:icon="@drawable/ic_baseline_autorenew_24" />
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:backgroundTint="@color/white"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_baseline_autorenew_24"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/black" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connection_open_in_browser"
             style="@style/BlackButton"
-
             android:layout_width="wrap_content"
-
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_marginVertical="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="220dp"
+            android:minHeight="46dp"
+            android:paddingHorizontal="24dp"
             android:text="@string/result_open_in_browser"
-            app:icon="@drawable/ic_baseline_public_24" />
+            android:textAllCaps="false"
+            android:textColor="@color/textColor"
+            android:textSize="14sp"
+            app:backgroundTint="@color/primaryGrayBackground"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_baseline_public_24"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/textColor"
+            app:strokeColor="#2EFFFFFF"
+            app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/home_reload_connection_go_to_downloads"
             style="@style/BlackButton"
-
             android:layout_width="wrap_content"
-
             android:layout_gravity="center"
-            android:layout_margin="5dp"
-            android:minWidth="200dp"
+            android:layout_marginVertical="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="220dp"
+            android:minHeight="46dp"
+            android:paddingHorizontal="24dp"
             android:text="@string/go_to_downloads"
-            app:icon="@drawable/netflix_download" />
+            android:textAllCaps="false"
+            android:textColor="@color/textColor"
+            android:textSize="14sp"
+            app:backgroundTint="@color/primaryGrayBackground"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/netflix_download"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/textColor"
+            app:strokeColor="#2EFFFFFF"
+            app:strokeWidth="1dp" />
 
         <TextView
             android:id="@+id/result_error_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_margin="5dp"
+            android:layout_marginTop="14dp"
             android:gravity="center"
-            android:textColor="?attr/textColor" />
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/grayTextColor"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/home_master_recycler"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:background="@color/transparent"
+        android:clipToPadding="false"
         android:descendantFocusability="afterDescendants"
         android:nextFocusLeft="@id/nav_rail_view"
+        android:paddingBottom="80dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/homepage_parent"
         tools:visibility="gone" />
 
     <TextClock
-            android:id="@+id/home_clock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone" />
+        android:id="@+id/home_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/home_api_fab"
         style="@style/ExtendedFloatingActionButton"
+        android:fontFamily="sans-serif-medium"
         android:text="@string/home_source"
-        android:textColor="?attr/textColor"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="13sp"
         android:visibility="gone"
+        app:backgroundTint="#E61C1C1E"
+        app:cornerRadius="24dp"
+        app:elevation="2dp"
         app:icon="@drawable/ic_baseline_filter_list_24"
+        app:iconSize="18dp"
+        app:iconTint="@color/white"
+        app:strokeColor="#2EFFFFFF"
+        app:strokeWidth="1dp"
         tools:ignore="ContentDescription"
         tools:visibility="visible" />
 
@@ -217,10 +279,20 @@
         android:id="@+id/home_random"
         style="@style/ExtendedFloatingActionButton"
         android:layout_gravity="bottom|start"
+        android:fontFamily="sans-serif-medium"
         android:text="@string/home_random"
-        android:textColor="?attr/textColor"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="13sp"
         android:visibility="gone"
+        app:backgroundTint="#E61C1C1E"
+        app:cornerRadius="24dp"
+        app:elevation="2dp"
         app:icon="@drawable/ic_baseline_play_arrow_24"
+        app:iconSize="18dp"
+        app:iconTint="@color/white"
+        app:strokeColor="#2EFFFFFF"
+        app:strokeWidth="1dp"
         tools:ignore="ContentDescription"
         tools:visibility="visible" />
 
