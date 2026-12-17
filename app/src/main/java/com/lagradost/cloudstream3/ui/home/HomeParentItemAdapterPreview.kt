@@ -395,7 +395,8 @@ class HomeParentItemAdapterPreview(
         }
         
 
-        fun onSelect(item: LoadResponse, position: Int) {
+                fun onSelect(item: LoadResponse, position: Int, totalCount: Int = previewAdapter.itemCount) {
+                    
             (binding as? FragmentHomeHeadTvBinding)?.apply {
                 homePreviewDescription.isGone = item.plot.isNullOrBlank()
                 homePreviewDescription.text = item.plot?.html() ?: ""
