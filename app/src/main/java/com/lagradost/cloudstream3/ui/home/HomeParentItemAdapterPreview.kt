@@ -614,7 +614,23 @@ class HomeParentItemAdapterPreview(
             headProfilePicCard?.setOnClickListener {
                 activity?.showAccountSelectLinear()
             }
-
+            val providerClickListener = View.OnClickListener { view ->
+                view.context.selectHomepage(viewModel.apiName.value) { api ->
+                    viewModel.loadAndCancel(api, forceReload = true, fromUI = true)
+                }
+            }
+            val providerLongClickListener = View.OnLongClickListener {
+                val currentApi = viewModel.apiName.value
+                if (currentApi == noneApi.name) return@OnLongClickListener false
+                viewModel.loadAndCancel(currentApi, forceReload = true, fromUI = true)
+                showToast(R.string.action_reload, Toast.LENGTH_SHORT)
+                true
+            }
+            headProviderButton?.setOnClickListener(providerClickListener)
+            headProviderButton?.setOnLongClickListener(providerLongClickListener)
+            alternateHeadProviderButton?.setOnClickListener(providerClickListener)
+            alternateHeadProviderButton?.setOnLongClickListener(providerLongClickListener)
+            
             fun showAccountEditBox(context: Context): Boolean {
                 val currentAccount = DataStoreHelper.getCurrentAccount()
                 return if (currentAccount != null) {
