@@ -69,14 +69,15 @@
     <color name="lightGrayTextColor">#5f6267</color>
     <color name="lightIconColor">#5F6267</color>
 
-    <!--Dracula Theme-->
-    <color name="draculaPrimaryGrayBackground">#414450</color>
-    <color name="draculaBitDarkerGrayBackground">#282a36</color>
-    <color name="draculaGrayBackground">#44475A</color>
-    <color name="draculaItemBackground">#373844</color>
-    <color name="draculaTextColor">#F8F8F2</color>
-    <color name="draculaGrayTextColor">#6272A4</color>
-    <color name="draculaIconColor">#6272A4</color>
+        <!--Dracula Theme-->
+    <color name="DraculaPrimaryGrayBackground">#414450</color>
+    <color name="DraculaBitDarkerGrayBackground">#282a36</color>
+    <color name="DraculaGrayBackground">#44475A</color>
+    <color name="DraculaItemBackground">#373844</color>
+    <color name="DraculaTextColor">#F8F8F2</color>
+    <color name="DraculaGrayTextColor">#6272A4</color>
+    <color name="DraculaIconColor">#6272A4</color>
+
 
     <!-- Lavender Dreams Theme -->
     <color name="LavenderPrimaryGrayBackground">#f7eefc</color>
