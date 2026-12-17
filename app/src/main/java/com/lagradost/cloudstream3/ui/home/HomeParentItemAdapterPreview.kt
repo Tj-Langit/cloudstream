@@ -467,6 +467,11 @@ class HomeParentItemAdapterPreview(
                 }
             }
             (binding as? FragmentHomeHeadBinding)?.apply {
+                                val rawPlot = item.plot?.trim()
+                homePreviewDescription.isGone = rawPlot.isNullOrBlank()
+                homePreviewDescription.text = rawPlot?.html() ?: ""
+                updateDots(totalCount, position)
+                
                 //homePreviewImage.setImage(item.posterUrl, item.posterHeaders)
 
                 homePreviewPlay.setOnClickListener { view ->
