@@ -347,6 +347,53 @@ class HomeParentItemAdapterPreview(
             itemView.findViewById(R.id.alternative_account_padding)
 
         private val homeNonePadding: View = itemView.findViewById(R.id.home_none_padding)
+                
+            private val previewDots: LinearLayout? = itemView.findViewById(R.id.home_preview_dots)
+        private val headProviderButton: View? = itemView.findViewById(R.id.home_head_provider_button)
+        private val alternateHeadProviderButton: View? =
+            itemView.findViewById(R.id.alternate_home_head_provider_button)
+
+        private fun updateDots(total: Int, position: Int) {
+            val container = previewDots ?: return
+            if (total <= 1) {
+                container.isGone = true
+                return
+            }
+            container.isVisible = true
+            val density = container.resources.displayMetrics.density
+            val maxDots = 7
+            val count = minOf(total, maxDots)
+            val activeIndex = when {
+                total <= maxDots -> position
+                position < maxDots / 2 -> position
+                position >= total - (maxDots - maxDots / 2) -> count - (total - position)
+                else -> maxDots / 2
+            }.coerceIn(0, count - 1)
+
+            val dotSize = (6 * density).toInt()
+            val activeWidth = (20 * density).toInt()
+            val margin = (3 * density).toInt()
+
+            container.removeAllViews()
+            for (i in 0 until count) {
+                val isActive = i == activeIndex
+                val dot = View(container.context).apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        if (isActive) activeWidth else dotSize,
+                        dotSize
+                    ).apply {
+                        setMargins(margin, 0, margin, 0)
+                    }
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        cornerRadius = dotSize / 2f
+                        setColor(if (isActive) 0xFFFFFFFF.toInt() else 0x59FFFFFF)
+                    }
+                }
+                container.addView(dot)
+            }
+        }
+        
 
         fun onSelect(item: LoadResponse, position: Int) {
             (binding as? FragmentHomeHeadTvBinding)?.apply {
