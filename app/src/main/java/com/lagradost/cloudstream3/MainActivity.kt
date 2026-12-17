@@ -1710,11 +1710,12 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             .setPopUpTo(navController.graph.startDestination, false)
             .build()*/
 
-        val rippleColor = ColorStateList.valueOf(getResourceColor(R.attr.colorPrimary, 0.1f))
+                val appleTvIndicatorColor = ColorStateList.valueOf(0x2EFFFFFF)
+        val appleTvRippleColor = ColorStateList.valueOf(0x1FFFFFFF)
 
         binding?.navView?.apply {
-            itemRippleColor = rippleColor
-            itemActiveIndicatorColor = rippleColor
+            itemRippleColor = appleTvRippleColor
+            itemActiveIndicatorColor = appleTvIndicatorColor
             setupWithNavController(navController)
             setOnItemSelectedListener { item ->
                 onNavDestinationSelected(
@@ -1727,9 +1728,10 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         binding?.navRailView?.apply {
             if (isLayout(PHONE)) {
-                itemRippleColor = rippleColor
-                itemActiveIndicatorColor = rippleColor
+                itemRippleColor = appleTvRippleColor
+                itemActiveIndicatorColor = appleTvIndicatorColor
             } else {
+
                 val rippleColor = ColorStateList.valueOf(getResourceColor(R.attr.textColor, 1.0f))
                 val rippleColorTransparent =
                     ColorStateList.valueOf(getResourceColor(R.attr.textColor, 0.2f))
