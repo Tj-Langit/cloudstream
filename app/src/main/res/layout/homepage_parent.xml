@@ -15,7 +15,7 @@
         android:layout_marginEnd="0dp"
         android:background="?android:attr/selectableItemBackground"
         android:contentDescription="@string/home_more_info"
-        android:drawablePadding="6dp"
+        android:drawablePadding="2dp"
         android:ellipsize="end"
         android:gravity="center_vertical"
         android:letterSpacing="-0.01"
@@ -26,7 +26,7 @@
         android:textColor="@color/textColor"
         android:textSize="19sp"
         android:textStyle="bold"
-        app:drawableRightCompat="@drawable/ic_baseline_arrow_forward_24"
+        app:drawableRightCompat="@drawable/ic_baseline_keyboard_arrow_right_24"
         app:drawableTint="#8E8E93"
         tools:text="@string/continue_watching" />
 
